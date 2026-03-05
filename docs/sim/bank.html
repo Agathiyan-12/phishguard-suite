@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Bank Verification</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* Bank header */
+
+.bank-header{
+font-size:26px;
+margin-bottom:10px;
+}
+
+/* Secure message */
+
+.secure-msg{
+font-size:14px;
+opacity:0.85;
+margin-bottom:20px;
+}
+
+/* Form container */
+
+.form-box{
+margin-top:20px;
+}
+
+/* Input spacing */
+
+.form-box input{
+margin:12px 0;
+}
+
+/* Warning text */
+
+.note{
+font-size:13px;
+opacity:0.75;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="bank-header">
+🏦 Secure Bank Portal
+</div>
+
+<p class="secure-msg">
+🔒 Secure verification required to continue banking services
+</p>
+
+<h2>Account Verification</h2>
+
+<div class="form-box">
+
+<input placeholder="Account Number">
+
+<input placeholder="IFSC Code">
+
+<input placeholder="Username">
+
+<input type="password" placeholder="CVV">
+
+<button onclick="bankAttack()">Verify Account</button>
+
+<p id="attackMsg"></p>
+
+</div>
+
+<p class="note">
+For security reasons, please complete verification within 5 minutes.
+</p>
+
+</div>
+
+<script src="script.js"></script>
+<script>
+
+async function translatePage(){
+
+let lang = localStorage.getItem("userLang")
+
+if(!lang || lang === "en") return
+
+let elements = document.querySelectorAll("h1,h2,h3,p,button,li")
+
+for(let el of elements){
+
+let text = el.innerText
+
+if(text.trim() === "") continue
+
+try{
+
+let res = await fetch(
+"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+lang+"&dt=t&q="+encodeURIComponent(text)
+)
+
+let data = await res.json()
+
+el.innerText = data[0][0][0]
+
+}catch(e){
+console.log("translation error")
+}
+
+}
+
+}
+
+translatePage()
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Cyber Awareness</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* Info banner */
+
+.banner{
+font-size:15px;
+margin-bottom:20px;
+opacity:0.9;
+}
+
+/* Tips grid */
+
+.tips{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin-top:20px;
+}
+
+/* Tip card */
+
+.tip{
+background:rgba(255,255,255,0.08);
+padding:12px;
+border-radius:10px;
+font-size:14px;
+transition:0.3s;
+}
+
+.tip:hover{
+background:rgba(255,255,255,0.18);
+transform:translateX(5px);
+}
+
+/* Footer */
+
+.footer{
+margin-top:20px;
+font-size:12px;
+opacity:0.7;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🛡 Cyber Safety Tips</h2>
+
+<p class="banner">
+Learn how to protect yourself from phishing attacks and online scams.
+</p>
+
+<div class="tips">
+
+<div class="tip">🔗 Never click unknown links</div>
+
+<div class="tip">🏦 Banks never ask for passwords</div>
+
+<div class="tip">🌐 Always check website domain names</div>
+
+<div class="tip">🔐 Enable Two-Factor Authentication</div>
+
+<div class="tip">📱 Never share OTP with anyone</div>
+
+<div class="tip">⚠ Be cautious of messages asking for urgent action</div>
+
+</div>
+
+<button onclick="goHome()">⬅ Back to Home</button>
+
+<div class="footer">
+Cyber Security Awareness • Stay Safe Online
+</div>
+
+</div>
+
+<script>
+
+function goHome(){
+window.location.href="home.html"
+}
+
+</script>
+<script>
+
+async function translatePage(){
+
+let lang = localStorage.getItem("userLang")
+
+if(!lang || lang === "en") return
+
+// include .tip elements
+let elements = document.querySelectorAll("h1,h2,h3,p,button,li,.tip")
+
+for(let el of elements){
+
+let text = el.innerText.trim()
+
+if(text === "") continue
+
+try{
+
+let res = await fetch(
+"https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl="+lang+"&dt=t&q="+encodeURIComponent(text)
+)
+
+let data = await res.json()
+
+el.innerText = data[0][0][0]
+
+}catch(e){
+
+console.log("translation error")
+
+}
+
+}
+
+}
+
+window.onload = translatePage
+
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Threat Analyzer</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+/* Instruction text */
+
+.info{
+font-size:14px;
+opacity:0.85;
+margin-bottom:15px;
+}
+
+/* Scan section */
+
+.scan-box{
+background:rgba(255,255,255,0.08);
+padding:20px;
+border-radius:12px;
+margin-top:15px;
+}
+
+/* Result box */
+
+.result-box{
+margin-top:20px;
+padding:15px;
+background:rgba(255,255,255,0.08);
+border-radius:10px;
+}
+
+/* Result text */
+
+#result{
+font-size:18px;
+font-weight:bold;
+}
+
+/* Threat indicator */
+
+.threat{
+color:#ff5252;
+}
+
+.safe{
+color:#00e676;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🛡 Cyber Threat Analyzer</h2>
+
+<p class="info">
+Enter a suspicious message or URL to analyze potential phishing threats.
+</p>
+
+<div class="scan-box">
+
+<textarea id="msg" placeholder="Paste suspicious SMS, email, or link here"></textarea>
+
+<button onclick="checkMessage()">🔍 Analyze Message</button>
+
+</div>
+
+<div class="result-box">
+
+<h3 id="result">Scan result will appear here</h3>
+
+</div>
+
+<button onclick="goHome()">⬅ Back to Home</button>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
