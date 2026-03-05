@@ -1,0 +1,39 @@
+{
+    "manifest_version": 3,
+    "name": "PhishGuard Email & URL Scanner",
+    "version": "1.2",
+    "description": "Real-time URL scanning and 3D email forensic analysis.",
+    "permissions": [
+        "tabs",
+        "storage",
+        "activeTab",
+        "scripting"
+    ],
+    "host_permissions": [
+        "https://ipwho.is/*",
+        "https://ipapi.co/*",
+        "https://freeipapi.com/*",
+        "https://ipinfo.io/*",
+        "http://ip-api.com/*",
+        "https://internetdb.shodan.io/*"
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; connect-src 'self' https://ipwho.is https://ipapi.co https://freeipapi.com https://ipinfo.io http://ip-api.com https://internetdb.shodan.io"
+    },
+    "action": {
+        "default_popup": "popup.html"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "<all_urls>"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+Delivered-To: target@victim.com
+Received: by 10.223.149.199 with SMTP id c65csp255280vrz;
+        Tue, 21 Feb 2023 10:11:42 -0800 (PST)
+X-Google-Smtp-Source: AK7set8mJZbVqX+1Y5Rj/aF9rU3w6f2nB8y2M
+X-Received: by 2002:a0c:ce97:0:b0:5ba:916d:d894 with SMTP id p23-20020a0cce97000000b005ba916dd894mr19307481qvk.30.1677003102127;
+        Tue, 21 Feb 2023 10:11:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1677003102; cv=none;
+        d=google.com; s=arc-20160816;
+        b=uQyX13kZjV+N/9p/bO5...
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=message-id:subject:to:from:date:mime-version:dkim-signature;
+        bh=gS/vWzB4x6yP1L4T6U2M9rQK9T...
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=fail header.i=@hacker.com header.s=s1 header.b="T+5qA";
+       spf=fail (google.com: domain of admin@hacker.com does not designate 185.209.116.142 as permitted sender) smtp.mailfrom=admin@hacker.com;
+       dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=hacker.com
+Return-Path: <admin@hacker.com>
+Received: from mail.hacker.com (mail.hacker.com. [185.209.116.142])
+        by mx.google.com with ESMTPS id o11-20020a0cf88b000000b005fe43a8549fsi7455827qvn.167.2023.02.21.10.11.41
+        for <target@victim.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 21 Feb 2023 10:11:42 -0800 (PST)
+Received-SPF: fail (google.com: domain of admin@hacker.com does not designate 185.209.116.142 as permitted sender) client-ip=185.209.116.142;
+Authentication-Results: mx.google.com;
+       dkim=fail header.i=@hacker.com header.s=s1 header.b="T+5qA";
+       spf=fail (google.com: domain of admin@hacker.com does not designate 185.209.116.142 as permitted sender) smtp.mailfrom=admin@hacker.com;
+       dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=hacker.com
+Date: Tue, 21 Feb 2023 18:11:40 +0000
+From: Administrator <admin@hacker.com>
+To: target@victim.com
+Message-ID: <3829471.218501.1677003100652@mail.hacker.com>
+Subject: URGENT: Account Suspension Notice
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Reply-To: support-scam@gmail.com
+
+<html>
+<body>
+Your account will be suspended. Click <a href="http://malicious-login.com">here</a> to verify.
+</body>
+</html>
