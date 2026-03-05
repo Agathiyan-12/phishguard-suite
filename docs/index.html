@@ -119,6 +119,24 @@
             background: #1e3a8a;
             color: #93c5fd;
         }
+
+        .instruction-box {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .instruction-box ol {
+            margin: 0.5rem 0 0 0;
+            padding-left: 1.5rem;
+        }
+
+        .instruction-box li {
+            margin-bottom: 0.25rem;
+        }
     </style>
 </head>
 
@@ -150,9 +168,20 @@
         <div class="card">
             <span class="badge">Browser Safety</span>
             <h2>Chrome Extension</h2>
-            <p>Download the PhishGuard Chrome Extension to protect your browsing in real time. Once downloaded, extract
-                the ZIP and load it into Chrome via <code>chrome://extensions</code> (Developer Mode).</p>
-            <a href="./phishguard-extension.zip" download class="btn btn-outline">Download Extension (.zip)</a>
+            <p>Download the PhishGuard Chrome Extension to protect your browsing in real time.</p>
+
+            <div class="instruction-box">
+                <strong>Installation Instructions:</strong>
+                <ol>
+                    <li>Download and extract the zip file below.</li>
+                    <li>Open Chrome and navigate to <code>chrome://extensions</code></li>
+                    <li>Enable <strong>Developer mode</strong> (top right).</li>
+                    <li>Click <strong>Load unpacked</strong> and select the extracted folder.</li>
+                </ol>
+            </div>
+
+            <a href="./phishguard-extension.zip" download class="btn btn-outline" style="margin-top: 1rem;">1. Download
+                Extension (.zip)</a>
         </div>
     </div>
 
